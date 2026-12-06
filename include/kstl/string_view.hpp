@@ -79,16 +79,4 @@ namespace kstd {
     bool operator!=(const string_view &lhs, const string_view &rhs) noexcept;
     bool operator!=(const string_view &lhs, const char *rhs) noexcept;
     bool operator!=(const char *lhs, const string_view &rhs) noexcept;
-
-    size_t strlen(const char *s);
-    char* strcpy(char *__restrict dst, char *__restrict src);
-    char* strncpy(char *__restrict dst, const char *__restrict src, size_t dest_size);
-    bool streq(const char *s1, const char *s2);
-
-    // TODO: Implement these two
-    int stoi(const string_view &s);
-    string_view to_string_view(int v);
-
-    void memcpy(void *__restrict dst, const void *__restrict src, size_t bytes);
-    void memset(void *s, int c, size_t n);
 }
