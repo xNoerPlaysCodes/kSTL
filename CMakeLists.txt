@@ -72,6 +72,7 @@ endif()
 add_library(${PROJECT_NAME}
     src/stl/runtime.cpp
     src/stl/string.cpp
+    src/stl/string_view.cpp
     src/stl/stdlib.cpp
 )
 
