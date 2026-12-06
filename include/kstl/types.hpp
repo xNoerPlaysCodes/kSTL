@@ -22,8 +22,8 @@ typedef __SIZE_TYPE__ size_t;
 typedef int64_t  intptr_t;
 typedef uint64_t uintptr_t;
 #else
-typedef int32_t  intptr_t;
-typedef uint32_t uintptr_t;
+typedef __INTPTR_TYPE__  intptr_t;
+typedef __UINTPTR_TYPE__ uintptr_t;
 #endif
 
 // Limits
