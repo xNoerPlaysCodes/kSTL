@@ -64,7 +64,6 @@ namespace kstd {
        constexpr string_view();
        constexpr string_view(const char *data);
        constexpr string_view(const char *data, size_t length);
-       constexpr string_view(size_t n, char c);
 
        constexpr string_view(const string_view &s);
        constexpr string_view(string_view &&other);
