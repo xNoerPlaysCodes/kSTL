@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.hpp"
-#include <concepts>
 #include <compare>
 
 namespace kstd {
@@ -148,8 +147,6 @@ namespace kstd {
             return *this;
         }
         pair& operator=(pair &&other) noexcept
-        requires std::move_constructible<T> && 
-                 std::move_constructible<U>
         {
             if (this == &other) return *this;
 

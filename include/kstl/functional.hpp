@@ -2,15 +2,13 @@
 
 #include <kstl/types.hpp>
 #include <kstl/string.hpp>
-#include <concepts>
 
 namespace kstd {
     template<typename T>
     struct hash;
 
     template<typename T>
-    requires std::integral<T>
-    struct hash<T> {
+    struct hash {
         constexpr size_t operator()(T value) const noexcept {
             return static_cast<size_t>(value);
         }
@@ -32,7 +30,8 @@ namespace kstd {
 
             return hash;
 #else
-            static_assert(__KSTL_FREESTANDING__, "Hash Algorithm for x86")
+            static_assert(__KSTL_FREESTANDING__, "Hash Algorithm for x86");
+            return 0;
 #endif
         }
     };

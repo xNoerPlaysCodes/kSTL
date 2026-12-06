@@ -1,6 +1,5 @@
 #pragma once
 
-#include <concepts>
 #include <initializer_list>
 #include <type_traits>
 #include "kstl/memory.hpp"
@@ -350,7 +349,7 @@ namespace kstd {
     public:
         vector() = default;
 
-        vector(const vector &v) requires std::copy_constructible<T> {
+        vector(const vector &v) {
             this->_size = v._size;
             this->_capacity = v._capacity;
             this->_data = allocator.allocate(this->_capacity);
