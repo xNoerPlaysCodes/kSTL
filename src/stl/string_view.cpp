@@ -12,25 +12,25 @@ namespace kstl_globals {
 namespace kstd {
     char null_terminator = '\0';
 
-    bool streq_2n(const char *s1, const char *s2, size_t s1_len, size_t s2_len);
+    constexpr bool streq_2n(const char *s1, const char *s2, size_t s1_len, size_t s2_len);
 
-    string_view::string_view() {}
+    constexpr string_view::string_view() {}
 
-    string_view::string_view(const char *data) {
-        this->_size = strlen(data);
-        this->_data = data;
-    }
+    constexpr string_view::string_view(const char *data)
+        : _data(data)
+        , _size(strlen(data))
+    {}
 
-    string_view::string_view(const char *data, size_t length) {
-        this->_size = length;
-        this->_data = data;
-    }
+    constexpr string_view::string_view(const char *data, size_t length)
+        : _data(data)
+        , _size(length)
+    {}
 
-    size_t string_view::size() const noexcept {
+    constexpr size_t string_view::size() const noexcept {
         return this->_size;
     }
 
-    const char* string_view::data() const noexcept {
+    constexpr const char* string_view::data() const noexcept {
         if (this->_size == 0) {
             // pwease don't modify it :3
             return &null_terminator;
@@ -38,15 +38,15 @@ namespace kstd {
         return this->_data;
     }
     
-    bool string_view::has_value() const noexcept {
+    constexpr bool string_view::has_value() const noexcept {
         return this->_data != nullptr && this->_size > 0;
     }
 
-    bool string_view::empty() const noexcept {
+    constexpr bool string_view::empty() const noexcept {
         return this->_size == 0;
     }
 
-    char string_view::at(size_t index) const noexcept {
+    constexpr char string_view::at(size_t index) const noexcept {
         if (index >= this->_size) {
             kstl_globals::g_init_data.panic();
         }
@@ -54,7 +54,7 @@ namespace kstd {
         return this->_data[index];
     }
 
-    char string_view::front() const noexcept {
+    constexpr char string_view::front() const noexcept {
         if (0 >= this->_size) {
             kstl_globals::g_init_data.panic();
         }
@@ -62,7 +62,7 @@ namespace kstd {
         return this->_data[0];
     }
 
-    char string_view::back() const noexcept {
+    constexpr char string_view::back() const noexcept {
         if (this->_size - 1 < 0) {
             kstl_globals::g_init_data.panic();
         }
@@ -70,7 +70,7 @@ namespace kstd {
         return this->_data[this->_size - 1];
     }
 
-    bool string_view::starts_with(char prefix) const noexcept {
+    constexpr bool string_view::starts_with(char prefix) const noexcept {
         if (this->_data == nullptr || this->_size == 0) {
             return false;
         }
@@ -78,7 +78,7 @@ namespace kstd {
         return this->_data[0] == prefix;
     }
     
-    bool string_view::starts_with(const char *prefix) const noexcept {
+    constexpr bool string_view::starts_with(const char *prefix) const noexcept {
         size_t len = strlen(prefix);
         if (this->_data == nullptr || this->_size < len) {
             return false;
@@ -93,7 +93,7 @@ namespace kstd {
         return true;
     }
 
-    bool string_view::starts_with(const string_view &prefix) const noexcept {
+    constexpr bool string_view::starts_with(const string_view &prefix) const noexcept {
         size_t len = prefix._size;
         if (this->_data == nullptr || this->_size < len) {
             return false;
@@ -108,7 +108,7 @@ namespace kstd {
         return true;
     }
 
-    bool string_view::ends_with(char suffix) const noexcept {
+    constexpr bool string_view::ends_with(char suffix) const noexcept {
         if (this->_data == nullptr || this->_size == 0) {
             return false;
         }
@@ -116,7 +116,7 @@ namespace kstd {
         return this->_data[this->_size - 1] == suffix;
     }
 
-    bool string_view::ends_with(const char *suffix) const noexcept {
+    constexpr bool string_view::ends_with(const char *suffix) const noexcept {
         size_t suffix_len = strlen(suffix); 
         if (this->_data == nullptr || this->_size < suffix_len) {
             return false;
@@ -133,7 +133,7 @@ namespace kstd {
         return true;
     }
 
-    bool string_view::ends_with(const string_view &suffix) const noexcept {
+    constexpr bool string_view::ends_with(const string_view &suffix) const noexcept {
         size_t suffix_len = suffix._size; 
         if (this->_data == nullptr || this->_size < suffix_len) {
             return false;
@@ -150,7 +150,7 @@ namespace kstd {
         return true;
     }
 
-    bool string_view::contains(char target) const noexcept {
+    constexpr bool string_view::contains(char target) const noexcept {
         if (this->_data == nullptr || this->_size == 0) {
             return false;
         }
@@ -164,7 +164,7 @@ namespace kstd {
         return false;
     }
 
-    bool string_view::contains(const char *target) const noexcept {
+    constexpr bool string_view::contains(const char *target) const noexcept {
         if (this->_data == nullptr || this->_size == 0 ) {
             return false;
         }
@@ -196,35 +196,35 @@ namespace kstd {
         return false;
     }
 
-    string_view::const_iterator string_view::begin() const noexcept {
+    constexpr string_view::const_iterator string_view::begin() const noexcept {
         return this->_data;
     }
 
-    string_view::const_iterator string_view::end() const noexcept {
+    constexpr string_view::const_iterator string_view::end() const noexcept {
         return this->_data + this->_size;
     }
 
-    string_view::const_iterator string_view::cbegin() const noexcept {
+    constexpr string_view::const_iterator string_view::cbegin() const noexcept {
         return const_iterator(this->_data);
     }
 
-    string_view::const_iterator string_view::cend() const noexcept {
+    constexpr string_view::const_iterator string_view::cend() const noexcept {
         return const_iterator(this->_data + this->_size);
     }
 
-    string_view& string_view::operator=(const char* s) noexcept {
+    constexpr string_view& string_view::operator=(const char* s) noexcept {
         this->_data = s;
         this->_size = strlen(s);
         return *this;
     }
 
-    string_view& string_view::operator=(const string_view &s) noexcept {
+    constexpr string_view& string_view::operator=(const string_view &s) noexcept {
         this->_data = s._data;
         this->_size = s._size;
         return *this;
     }
 
-    string_view& string_view::operator=(string_view &&other) noexcept {
+    constexpr string_view& string_view::operator=(string_view &&other) noexcept {
         this->_data = other._data;
         this->_size = other._size;
 
@@ -233,42 +233,42 @@ namespace kstd {
         return *this;
     }
 
-    string_view::string_view(const string_view &s) {
-        this->_size = s._size;
-        this->_data = s._data;
-    }
+    constexpr string_view::string_view(const string_view &s)
+        : _data(s._data)
+        , _size(s._size)
+    {}
 
-    string_view::string_view(string_view &&other) {
-        this->_data = other._data;
-        this->_size = other._size;
-
+    constexpr string_view::string_view(string_view &&other)
+        : _data(other._data)
+        , _size(other._size)
+    {
         other._data = nullptr;
         other._size = 0;
     }
 
-    string_view::~string_view() {}
+    constexpr string_view::~string_view() {}
 
-    bool operator==(const string_view &lhs, const string_view &rhs) noexcept {
+    constexpr bool operator==(const string_view &lhs, const string_view &rhs) noexcept {
         return streq_2n(lhs.data(), rhs.data(), lhs.size(), rhs.size());
     }
 
-    bool operator==(const string_view &lhs, const char *rhs) noexcept {
+    constexpr bool operator==(const string_view &lhs, const char *rhs) noexcept {
         return streq_2n(lhs.data(), rhs, lhs.size(), strlen(rhs));
     }
 
-    bool operator==(const char *lhs, const string_view &rhs) noexcept {
+    constexpr bool operator==(const char *lhs, const string_view &rhs) noexcept {
         return streq_2n(rhs.data(), lhs, rhs.size(), strlen(lhs));
     }
 
-    bool operator!=(const string_view &lhs, const string_view &rhs) noexcept {
+    constexpr bool operator!=(const string_view &lhs, const string_view &rhs) noexcept {
         return !operator==(lhs, rhs);
     }
 
-    bool operator!=(const string_view &lhs, const char *rhs) noexcept {
+    constexpr bool operator!=(const string_view &lhs, const char *rhs) noexcept {
         return !operator==(lhs, rhs);
     }
 
-    bool operator!=(const char *lhs, const string_view &rhs) noexcept {
+    constexpr bool operator!=(const char *lhs, const string_view &rhs) noexcept {
         return !operator==(lhs, rhs);
     }
 }
