@@ -1,6 +1,7 @@
 #include "kstl/string_view.hpp"
 #include "kstl/algorithm.hpp"
 #include "kstl/runtime.hpp"
+#include "kstl/string.hpp"
 
 namespace kstl_globals {
     extern kstd::rt_init g_init_data;
