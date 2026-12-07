@@ -10,7 +10,7 @@ namespace kstl_globals {
 }
 
 namespace kstd {
-    char null_terminator = '\0';
+    static char null_terminator = '\0';
 
     constexpr bool streq_2n(const char *s1, const char *s2, size_t s1_len, size_t s2_len);
 
